@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="inscriptionstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>BOOKINGAUTO</h1>
+            <ul>
+                <a href="index.html">Accueil</a>
+                <a href="cars.html">Voitures</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </ul>
+
+            <form class="search-bar" action="#" method="get">
+                <input type="text" placeholder="Rechercher...">
+                <button type="submit">🔍</button>
+            </form>
+        </nav>
+
+        <div class="login-register">
+            <a href="login.html">Se connecter</a>
+            <a href="inscription.html" class="btn-register">S'inscrire</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Inscrivez-vous</h1>
+
+        <!-- IMPORTANT : envoyer vers AuthController -> register() -->
+        <form class="register-form"
+              action="/BookingAuto/index.php?controller=auth&action=register"
+              method="post">
+
+            <div class="input-group">
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+
+            <div class="input-group">
+                <label for="prenom">Prénom :</label>
+                <input type="text" id="prenom" name="prenom" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn-submit">S'inscrire</button>
+        </form>
+    </main>
+
+</body>
+</html>

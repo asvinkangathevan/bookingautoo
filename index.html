@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookingAuto</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h1>BOOKINGAUTO</h1>
+
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cars.html">Voitures</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <form class="search-bar" action="#" method="get">
+            <input type="text" placeholder="Rechercher...">
+            <button type="submit"></button>
+        </form>
+    </nav>
+
+    <div class="login-register">
+        <a href="login.html" class="btn-login">Se connecter</a>
+        <a href="inscription.html" class="btn-register">S'inscrire</a>
+    </div>
+</header>
+
+<main>
+
+    <h1>Bienvenue chez BookingAuto</h1>
+
+    <section class="car-reservation">
+        <h2>Location de voitures en France</h2>
+        <p class="info">
+            Même lieu de retour <span>▼</span> &nbsp;&nbsp; 
+            Âge du conducteur : <strong>minimum 18 ans ▼</strong>
+        </p>
+
+        <form class="reservation-bar">
+            <div class="input-group">
+                <i class="fa-solid fa-car"></i>
+                <input type="text" placeholder="Aéroport ou ville" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-calendar-days"></i>
+                <input type="date" required>
+                <select>
+                    <option>Midi</option>
+                    <option>Matin</option>
+                    <option>Soir</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-calendar-days"></i>
+                <input type="date" required>
+                <select>
+                    <option>Midi</option>
+                    <option>Matin</option>
+                    <option>Soir</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-search">Rechercher</button>
+        </form>
+
+    </section>
+
+    <section>
+        <h2>Voitures</h2>
+        <p>Explorez notre large gamme de voitures disponibles à la location.</p>
+
+        <div class="car-gallery">
+
+            <div class="car-item">
+                <img src="peugeot-208.jpg" alt="Peugeot 208">
+                <h3>Peugeot 208</h3>
+                <p>ou Petite similaire</p>
+                <div class="car-info">
+                    <p><i class="fa-solid fa-user"></i> 2</p>
+                    <p><i class="fa-solid fa-suitcase"></i> 2</p>
+                    <p><i class="fa-solid fa-car"></i> 4-5</p>
+                    <p><i class="fa-solid fa-gear"></i> M</p>
+                </div>
+                <div class="price"><span>13 €</span> /jour</div>
+                <button>Voir l’offre</button>
+            </div>
+
+            <div class="car-item">
+                <img src="Renault-Clio.jpg" alt="Renault Clio">
+                <h3>Renault Clio</h3>
+                <p>ou Petite similaire</p>
+                <div class="car-info">
+                    <p><i class="fa-solid fa-user"></i> 2</p>
+                    <p><i class="fa-solid fa-suitcase"></i> 2</p>
+                    <p><i class="fa-solid fa-car"></i> 4-5</p>
+                    <p><i class="fa-solid fa-gear"></i> M</p>
+                </div>
+                <div class="price"><span>15 €</span> /jour</div>
+                <button>Voir l’offre</button>
+            </div>
+
+            <div class="car-item">
+                <img src="opelcorso.jpg" alt="Opel Corsa">
+                <h3>Opel Corsa</h3>
+                <p>ou Moyenne similaire</p>
+                <div class="car-info">
+                    <p><i class="fa-solid fa-user"></i> 4</p>
+                    <p><i class="fa-solid fa-suitcase"></i> 3</p>
+                    <p><i class="fa-solid fa-car"></i> 4-5</p>
+                    <p><i class="fa-solid fa-gear"></i> A</p>
+                </div>
+                <div class="price"><span>19 €</span> /jour</div>
+                <button>Voir l’offre</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="services">
+    <h2>Services</h2>
+    <p>Découvrez nos services de vente, de location et d'entretien de véhicules.</p>
+
+    <div class="services-container">
+
+        <div class="service-item">
+            <i class="fa-solid fa-car-side"></i>
+            <h3>Location longue durée</h3>
+            <p>Des contrats flexibles pour particuliers et professionnels.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fa-solid fa-truck-moving"></i>
+            <h3>Utilitaires & camionnettes</h3>
+            <p>Des véhicules adaptés pour vos déménagements et transports.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fa-solid fa-shield-alt"></i>
+            <h3>Assurance & protection</h3>
+            <p>Choisissez une couverture complète pour rouler en toute sécurité.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fa-solid fa-pump-soap"></i>
+            <h3>Nettoyage professionnel</h3>
+            <p>Nettoyage intérieur et extérieur pour un véhicule comme neuf.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Livraison à domicile</h3>
+            <p>Votre voiture livrée directement chez vous ou à l’aéroport.</p>
+        </div>
+
+        <div class="service-item">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Assistance 24/7</h3>
+            <p>Une aide disponible à toute heure en cas de problème.</p>
+        </div>
+
+    </div>
+</section>
+
+<h1>Contactez-nous</h1>
+
+<p>Une question ? Besoin d’aide pour une réservation ? Notre équipe vous répond rapidement.</p>
+
+<div class="contact-container">
+
+    <!-- Infos entreprise -->
+    <div class="contact-info">
+        <h2>Informations</h2>
+        <p><i class="fa-solid fa-location-dot"></i> 123 Avenue de France, Paris</p>
+        <p><i class="fa-solid fa-phone"></i> +33 6 25 89 14 78</p>
+        <p><i class="fa-solid fa-envelope"></i> contact@bookingauto.fr</p>
+        <p><i class="fa-solid fa-clock"></i> Lundi - Samedi : 8h00 - 19h00</p>
+
+        <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+    </div>
+
+    <!-- Formulaire -->
+    <form class="contact-form">
+        <h2>Envoyer un message</h2>
+
+        <input type="text" placeholder="Votre nom" required>
+        <input type="email" placeholder="Votre email" required>
+        <input type="text" placeholder="Téléphone (optionnel)">
+        <input type="text" placeholder="Sujet" required>
+
+        <textarea placeholder="Votre message..." required></textarea>
+
+        <button type="submit">Envoyer</button>
+    </form>
+</div>
+
+<!-- Carte Google Map -->
+<div class="map">
+    <iframe 
+        src="gmaps.avif" 
+        width="100%" 
+        height="350" 
+        style="border:0;" 
+        allowfullscreen 
+        loading="lazy">
+    </iframe>
+</div>
+
+
+</main>
+
+<footer>
+    <p>&copy; 2024 BookingAuto. Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>

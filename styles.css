@@ -1,0 +1,635 @@
+/* =======================================================
+   GLOBAL
+======================================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f8fa;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #222;
+}
+
+section {
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeInUp 1s forwards;
+}
+
+section:nth-child(2) { animation-delay: 0.3s; }
+section:nth-child(3) { animation-delay: 0.5s; }
+
+section h2 {
+    border-left: 5px solid #ff6f00;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+/* =======================================================
+   HEADER
+======================================================= */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    flex-wrap: wrap;
+}
+
+nav h1 {
+    color: #ff6f00;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    animation: logoBounce 2s infinite;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -2px;
+    background-color: #ff6f00;
+    transition: width 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff6f00;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* =======================================================
+   SEARCH BAR
+======================================================= */
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    padding: 5px 10px;
+    background: #fff;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 8px;
+    width: 180px;
+    font-size: 0.9rem;
+}
+
+.search-bar input:focus {
+    animation: glow 0.8s forwards;
+}
+
+.search-bar button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* =======================================================
+   LOGIN / REGISTER BUTTONS
+======================================================= */
+.login-register {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.login-register a {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 2px solid #ff6f00;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+/* LOGIN */
+.btn-login {
+    color: #ff6f00;
+    background: transparent;
+}
+
+.btn-login::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6f00, #ffa64d);
+    transition: all 0.35s ease;
+    z-index: -1;
+}
+
+.btn-login:hover::before {
+    left: 0;
+}
+
+.btn-login:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    animation: pulse 0.4s ease-in-out;
+}
+
+/* REGISTER */
+.btn-register {
+    background: linear-gradient(90deg, #ff6f00, #ff944d);
+    color: #fff;
+    border: none;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.4);
+    animation: pulse 0.4s ease-in-out;
+}
+
+.login-register a:active {
+    transform: scale(0.96);
+}
+
+/* =======================================================
+   MAIN CONTENT
+======================================================= */
+main {
+    padding: 40px 60px;
+}
+
+/* =======================================================
+   CAR RESERVATION PANEL
+======================================================= */
+.car-reservation {
+    background-image: url("boo.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Conserve ton style existant */
+    background-color: #fff; 
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+
+.car-reservation .info {
+    color: #444;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.reservation-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f3f4f6;
+    padding: 10px 15px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.input-group i {
+    color: #555;
+    font-size: 1rem;
+}
+
+.input-group input,
+.input-group select {
+    border: none;
+    background: transparent;
+    font-size: 0.95rem;
+    outline: none;
+    width: 100%;
+    color: #333;
+}
+
+.btn-search {
+    background: linear-gradient(90deg, #ff6f00, #ff8c1a);
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.4);
+    animation: pulse 0.4s ease-in-out;
+}
+
+/* =======================================================
+   CAR GALLERY
+======================================================= */
+.car-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.car-item {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.35s, box-shadow 0.35s;
+    cursor: pointer;
+}
+
+.car-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    animation: float 0.6s ease-in-out;
+}
+
+.car-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.car-info {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+    font-size: 0.9rem;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff6f00;
+    margin-bottom: 10px;
+}
+
+/* =======================================================
+   SERVICES SECTION (NEW COMPLETE DESIGN)
+======================================================= */
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.service-item {
+    background: #fff;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-item i {
+    font-size: 40px;
+    color: #ff6f00;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.service-item:hover i {
+    transform: scale(1.15) rotate(5deg);
+    color: #ff8c1a;
+}
+
+.service-item::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -60%;
+    left: -60%;
+    background: radial-gradient(circle, rgba(255,140,0,0.15) 0%, transparent 70%);
+    transition: opacity 0.4s ease;
+    opacity: 0;
+}
+
+.service-item:hover::before {
+    opacity: 1;
+}
+
+/* Animation barre de recherche */
+.search-bar {
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.search-bar input {
+    width: 180px;
+    padding: 8px 12px;
+    border: 2px solid #ccc;
+    border-radius: 25px 0 0 25px;
+    transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+    width: 260px;
+    border-color: #ff6f00;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+    outline: none;
+}
+
+.search-bar button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #ff6f00;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-bar button:hover {
+    background: #0056b3;
+}
+
+/* Animation slide-bar */
+.search-bar input {
+    width: 150px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: width 0.4s ease, box-shadow 0.4s ease;
+}
+
+.search-bar input:focus {
+    width: 300px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* ===================== Contact Page ===================== */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: 40px auto;
+    max-width: 1100px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.contact-container h2 {
+    margin-bottom: 15px;
+    color: #ff6f00;
+}
+
+/* ===================== Contact Info ===================== */
+.contact-info p {
+    font-size: 0.95rem;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info i {
+    font-size: 1.2rem;
+    color: #ff6f00;
+}
+
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    color: #ff6f00;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.social-links a:hover {
+    transform: translateY(-5px) scale(1.1);
+    color: #e55e00;
+}
+
+/* ===================== Formulaire ===================== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    background: #f7f8fa;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #ff6f00;
+    box-shadow: 0 0 8px rgba(255,111,0,0.3);
+    animation: inputGlow 0.6s ease-out;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* ===================== Bouton ===================== */
+.contact-form button {
+    background: linear-gradient(90deg, #ff6f00, #ff8c1a);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255,111,0,0.4);
+    animation: pulse 0.4s ease-in-out;
+}
+
+/* ===================== Google Map ===================== */
+.map {
+    max-width: 1100px;
+    margin: 40px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease-out;
+}
+
+
+
+
+
+/* =======================================================
+   FOOTER
+======================================================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* =======================================================
+   MEDIA QUERIES
+======================================================= */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-bar input {
+        width: 120px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =======================================================
+   ANIMATIONS
+======================================================= */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes logoBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes glow {
+    0% { box-shadow: none; }
+    50% { box-shadow: 0 0 10px rgba(255,111,0,0.5); }
+    100% { box-shadow: 0 0 0 rgba(255,111,0,0); }
+}
+
+@keyframes typingShake {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(1px); }
+    100% { transform: translateX(0); }
+}
+
+.search-bar input:focus {
+    animation: typingShake 0.10s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes inputGlow {
+    0%   { box-shadow: 0 0 0 rgba(255,111,0,0); }
+    50%  { box-shadow: 0 0 12px rgba(255,111,0,0.5); }
+    100% { box-shadow: 0 0 0 rgba(255,111,0,0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+}

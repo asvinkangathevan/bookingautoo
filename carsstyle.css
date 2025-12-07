@@ -1,0 +1,344 @@
+/* =======================================================
+   GLOBAL
+======================================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f8fa;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #222;
+}
+
+section {
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeInUp 1s forwards;
+}
+
+section:nth-child(2) { animation-delay: 0.3s; }
+section:nth-child(3) { animation-delay: 0.5s; }
+
+section h2 {
+    border-left: 5px solid #ff6f00;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+/* =======================================================
+   HEADER & NAV
+======================================================= */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    flex-wrap: wrap;
+}
+
+nav h1 {
+    color: #ff6f00;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    animation: logoBounce 2s infinite;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -2px;
+    background-color: #ff6f00;
+    transition: width 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff6f00;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* =======================================================
+   SEARCH BAR
+======================================================= */
+.search-bar {
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    background: #fff;
+    overflow: hidden;
+    border: 2px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    width: 150px;
+    transition: width 0.4s ease, box-shadow 0.4s ease;
+}
+
+.search-bar input:focus {
+    width: 300px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    animation: typingShake 0.1s ease;
+}
+
+.search-bar button {
+    border: none;
+    background: #ff6f00;
+    color: #fff;
+    width: 40px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-bar button:hover {
+    background: #ff8c1a;
+}
+
+/* =======================================================
+   LOGIN / REGISTER BUTTONS
+======================================================= */
+.login-register {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.login-register a {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 2px solid #ff6f00;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.btn-login {
+    color: #ff6f00;
+    background: transparent;
+}
+
+.btn-login::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6f00, #ffa64d);
+    transition: all 0.35s ease;
+    z-index: -1;
+}
+
+.btn-login:hover::before { left: 0; }
+.btn-login:hover { color: #fff; transform: translateY(-2px); animation: pulse 0.4s ease-in-out; }
+
+.btn-register {
+    background: linear-gradient(90deg, #ff6f00, #ff944d);
+    color: #fff;
+    border: none;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.4);
+    animation: pulse 0.4s ease-in-out;
+}
+
+.login-register a:active { transform: scale(0.96); }
+
+/* =======================================================
+   MAIN CONTENT
+======================================================= */
+main { padding: 40px 60px; }
+
+/* =======================================================
+   CAR GALLERY
+======================================================= */
+.car-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.car-item {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-align: center;
+    padding: 15px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    position: relative;
+    animation: fadeInUp 0.6s forwards;
+}
+
+.car-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    transition: transform 0.4s ease;
+}
+
+.car-item:hover img { transform: scale(1.05); }
+
+.car-item h3 { font-size: 1.2rem; margin-bottom: 5px; color: #222; }
+.car-item p { font-size: 0.9rem; margin-bottom: 10px; color: #555; }
+
+.icons-line {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.9rem;
+    margin: 10px 0;
+    color: #555;
+}
+
+.icons-line span i { color: #ff6f00; margin-right: 5px; }
+
+.price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff6f00;
+    margin-bottom: 12px;
+}
+
+.car-item button {
+    width: calc(100% - 20px);
+    padding: 10px 0;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(90deg, #ff6f00, #ff8c1a);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.car-item button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255,111,0,0.4);
+    animation: pulse 0.4s ease-in-out;
+}
+
+/* Badge Disponibilité */
+.car-item::before {
+    content: attr(data-availability);
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #2ecc71;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 5px 12px;
+    border-radius: 50px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.car-item[data-availability="Louée"]::before { background: #e74c3c; }
+.car-item:hover::before { opacity: 1; transform: translateY(0); }
+
+/* =======================================================
+   FOOTER
+======================================================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* =======================================================
+   ANIMATIONS
+======================================================= */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes logoBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes typingShake {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(1px); }
+    100% { transform: translateX(0); }
+}
+
+/* =======================================================
+   MEDIA QUERIES
+======================================================= */
+@media (max-width: 768px) {
+    nav { flex-direction: column; gap: 10px; }
+    .search-bar input { width: 120px; }
+    main { padding: 20px; }
+    .car-gallery { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .car-gallery { grid-template-columns: 1fr; }
+    .car-item img { height: 140px; }
+}
